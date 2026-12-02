@@ -4,7 +4,7 @@ const likeSchema = new mongoose.Schema(
   {
     post: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "posts",
+      ref: "post",
       require: [true, "Post id is require to create like"],
     },
     user: {
