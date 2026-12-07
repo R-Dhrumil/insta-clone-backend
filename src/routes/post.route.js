@@ -52,6 +52,6 @@ postRouter.post(
  * @desc Get the feed of posts from users that the authenticated user follows. The server will retrieve the posts from the database and return them in the response.
  */
 
-postRouter.get("/feed", postController.feedController);
+postRouter.get("/feed", identifyUser, postController.feedController);
 
 module.exports = postRouter;

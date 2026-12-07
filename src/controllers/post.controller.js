@@ -80,46 +80,51 @@ async function getDetailsController(req, res) {
   });
 }
 
-async function likePostController(req,res) {
+async function likePostController(req, res) {
+  const username = req.user.username;
+  const postId = req.params.postId;
+  const post = await postModel.findOne({ _id: postId });
 
-  const username = req.user.username
-  const postId = req.params.postId
-  const post = await postModel.findOne({_id: postId})
-
-
-  if(!post){
+  if (!post) {
     return res.status(404).json({
-      message: "Post not found"
-    })
+      message: "Post not found",
+    });
   }
 
   const like = await likeModel.create({
     post: postId,
-    user: username
-  })
+    user: username,
+  });
 
   res.status(200).json({
     message: "Post liked successfully",
-    like
-  })
+    like,
+  });
 }
 
+async function feedController(req, res) {
+  const posts = await Promise
+    .all((await postModel.find().populate("user").lean())
+    .map(async (post) => {
+      const liked = await likeModel.findOne({
+        post: post._id,
+        user: req.user.username,
+      });
 
-async function feedController(req,res){
+      post.isliked = Boolean(liked);
 
-
-  const posts = await postModel.find().populate("user")
+      return post;
+    }));
 
   res.status(200).json({
-    message:"post fetched successfuly",
-    posts
-  })
-
+    message: "post fetched successfuly",
+    posts,
+  });
 }
 module.exports = {
   createPostController,
   getPostController,
   getDetailsController,
   likePostController,
-  feedController
+  feedController,
 };

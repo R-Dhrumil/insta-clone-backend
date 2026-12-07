@@ -9,7 +9,7 @@ const jwt = require("jsonwebtoken");
  */
 function identifyUser(req, res, next) {
   const token = req.cookies.token;
-  console.log("Token:", token);
+
 
   if (!token) {
     return res
@@ -24,6 +24,7 @@ function identifyUser(req, res, next) {
   }
 
   req.user = decoded;
+  
 
   next();
 }

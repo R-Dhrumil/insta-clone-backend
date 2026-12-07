@@ -89,7 +89,7 @@ async function loginController(req, res) {
 
   if (!password || password.trim() === "") {
     return res.status(409).json({
-      message: "Check your password chaman",
+      message: "Check your password chaman it's empty",
     });
   }
 
@@ -118,7 +118,7 @@ async function loginController(req, res) {
     });
   }
 
-  const isMatching = bcrypt.compare(password, user.password);
+  const isMatching = await bcrypt.compare(password, user.password);
 
   if (!isMatching) {
     return res.status(409).json({
@@ -148,7 +148,17 @@ async function loginController(req, res) {
   });
 }
 
+async function getmeController (req, res){
+  const user = req.user.id;
+  console.log("user id", user)
+  
+ res.status(200).json({
+  message: "User details fetched successfully",
+  user
+})
+}
 module.exports = {
   registerController,
   loginController,
+  getmeController
 };
