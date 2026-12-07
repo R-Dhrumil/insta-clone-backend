@@ -1,5 +1,6 @@
 const express = require("express");
 const userModel = require("../models/user.model");
+const blacklistModel = require("../models/blacklist.model");
 const authRouter = express.Router();
 const authController = require("../controllers/auth.controller");
 const identifyUser = require("../middleware/auth.middleware");
@@ -27,6 +28,14 @@ authRouter.post("/login", authController.loginController);
  * @access Private
  */
 authRouter.get("/getme", identifyUser,authController.getmeController);  
+ 
+
+/**
+ * @route GET /api/auth/logout
+ * @desc Logout a user
+ * @access Private
+ */
+authRouter.get("/logout", identifyUser, authController.logoutController);   
  
 
 module.exports = authRouter;
